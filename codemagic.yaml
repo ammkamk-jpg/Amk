@@ -54,13 +54,13 @@ workflows:
         script: |
           cd scan-ios
           xcodebuild -project TangaScan.xcodeproj -target TangaScan -configuration Release \
-            -sdk iphoneos -derivedDataPath build \
+            -sdk iphoneos SYMROOT="$PWD/build" \
             CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO clean build
       - name: Package .ipa
         script: |
           cd scan-ios
           mkdir -p Payload
-          cp -R build/Build/Products/Release-iphoneos/TangaScan.app Payload/
+          cp -R build/Release-iphoneos/TangaScan.app Payload/
           zip -r -q TangaScan-unsigned.ipa Payload
     artifacts:
       - scan-ios/TangaScan-unsigned.ipa
