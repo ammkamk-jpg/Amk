@@ -150,20 +150,29 @@ struct FloorPlan {
             let a = center - half, b = center + half
             return Segment(a: CGPoint(x: CGFloat(a.x), y: CGFloat(a.y)), b: CGPoint(x: CGFloat(b.x), y: CGFloat(b.y)), length: s.dimensions.x, kind: kind)
         }
-        segments = room.walls.map { segment($0, .wall) }
-            + room.doors.map { segment($0, .door) }
-            + room.windows.map { segment($0, .window) }
-            + room.openings.map { segment($0, .opening) }
+        var segs: [Segment] = []
+        for w in room.walls { segs.append(segment(w, .wall)) }
+        for d in room.doors { segs.append(segment(d, .door)) }
+        for w in room.windows { segs.append(segment(w, .window)) }
+        for o in room.openings { segs.append(segment(o, .opening)) }
+        segments = segs
         height = room.walls.map { $0.dimensions.y }.max() ?? 0
 
-        boxes = room.objects.map { o in
-            let t = o.transform
+        boxes = room.objects.map { o -> Box in
+            let t: simd_float4x4 = o.transform
             let c = SIMD2<Float>(t.columns.3.x, t.columns.3.z)
-            var ax = SIMD2<Float>(t.columns.0.x, t.columns.0.z), az = SIMD2<Float>(t.columns.2.x, t.columns.2.z)
+            var ax = SIMD2<Float>(t.columns.0.x, t.columns.0.z)
+            var az = SIMD2<Float>(t.columns.2.x, t.columns.2.z)
             if simd_length(ax) > 0 { ax = simd_normalize(ax) }
             if simd_length(az) > 0 { az = simd_normalize(az) }
-            let hx = ax * (o.dimensions.x / 2), hz = az * (o.dimensions.z / 2)
-            let pts = [c - hx - hz, c + hx - hz, c + hx + hz, c - hx + hz].map { CGPoint(x: CGFloat($0.x), y: CGFloat($0.y)) }
+            let hx: SIMD2<Float> = ax * (o.dimensions.x / 2)
+            let hz: SIMD2<Float> = az * (o.dimensions.z / 2)
+            let p0: SIMD2<Float> = c - hx - hz
+            let p1: SIMD2<Float> = c + hx - hz
+            let p2: SIMD2<Float> = c + hx + hz
+            let p3: SIMD2<Float> = c - hx + hz
+            var pts: [CGPoint] = []
+            for q in [p0, p1, p2, p3] { pts.append(CGPoint(x: CGFloat(q.x), y: CGFloat(q.y))) }
             return Box(corners: pts, label: FloorPlan.name(of: o.category))
         }
 
