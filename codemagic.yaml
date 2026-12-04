@@ -38,3 +38,29 @@ workflows:
           zip -r -q FUTSnipe-unsigned.ipa Payload
     artifacts:
       - fut-snipe-ios/FUTSnipe-unsigned.ipa
+
+  scan-ios-unsigned:
+    name: TangaScan iOS (unsigned IPA)
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      xcode: latest
+    scripts:
+      - name: Install XcodeGen
+        script: brew install xcodegen
+      - name: Generate Xcode project
+        script: cd scan-ios && xcodegen generate
+      - name: Build (unsigned)
+        script: |
+          cd scan-ios
+          xcodebuild -project TangaScan.xcodeproj -target TangaScan -configuration Release \
+            -sdk iphoneos -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO clean build
+      - name: Package .ipa
+        script: |
+          cd scan-ios
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/TangaScan.app Payload/
+          zip -r -q TangaScan-unsigned.ipa Payload
+    artifacts:
+      - scan-ios/TangaScan-unsigned.ipa

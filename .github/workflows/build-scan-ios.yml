@@ -1,0 +1,38 @@
+name: Build TangaScan iOS (unsigned IPA)
+
+# Builds an UNSIGNED .ipa on a cloud macOS runner (no Mac needed).
+# Install it from your PC with Sideloadly (free Apple ID), see scan-ios/README.md.
+on:
+  workflow_dispatch:
+  push:
+    branches: [scan3d]
+    paths: ["scan-ios/**", ".github/workflows/build-scan-ios.yml"]
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        working-directory: scan-ios
+        run: xcodegen generate
+      - name: Build (unsigned)
+        working-directory: scan-ios
+        run: |
+          xcodebuild -project TangaScan.xcodeproj -target TangaScan -configuration Release \
+            -sdk iphoneos -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO clean build
+      - name: Package .ipa
+        working-directory: scan-ios
+        run: |
+          APP="build/Build/Products/Release-iphoneos/TangaScan.app"
+          if [ ! -d "$APP" ]; then APP=$(find build -name TangaScan.app -type d | head -1); fi
+          rm -rf Payload && mkdir Payload && cp -R "$APP" Payload/
+          zip -r -q TangaScan-unsigned.ipa Payload && ls -lh TangaScan-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TangaScan-unsigned-ipa
+          path: scan-ios/TangaScan-unsigned.ipa
