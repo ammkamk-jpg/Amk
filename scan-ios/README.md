@@ -1,4 +1,4 @@
-# TangaScan: 3D-Scanner fürs iPhone (eigene App)
+# LiDAR Scan: 3D-Scanner fürs iPhone (eigene App)
 
 Räume, Gegenstände und Umgebungen in 3D scannen, direkt auf dem iPhone, ohne Cloud und ohne Abo.
 
@@ -8,7 +8,7 @@ Räume, Gegenstände und Umgebungen in 3D scannen, direkt auf dem iPhone, ohne C
 | **LiDAR-Scan** (ARKit Mesh) | 3D-Mesh als OBJ in Metern, für Blender, SketchUp, CAD | iPhone/iPad mit LiDAR, iOS 17 |
 | **Objekt** (Apple Object Capture) | texturiertes 3D-Modell (USDZ), auf dem Gerät berechnet | LiDAR-iPhone, iOS 17 |
 
-Alles liegt in der Dateien-App unter *Auf meinem iPhone › TangaScan* und lässt sich teilen (AirDrop, Mail, …).
+Alles liegt in der Dateien-App unter *Auf meinem iPhone › LiDAR Scan* und lässt sich teilen (AirDrop, Mail, …).
 USDZ-Modelle kann man mit „AR“ in den Raum stellen.
 
 ## Installieren (ohne Mac)

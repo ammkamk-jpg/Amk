@@ -69,7 +69,7 @@ enum MeshExport {
             throw CocoaError(.fileWriteUnknown)
         }
         defer { try? handle.close() }
-        var chunk = "# TangaScan LiDAR mesh, units: meters\n"
+        var chunk = "# LiDAR Scan mesh, units: meters\n"
         func flush(_ force: Bool = false) throws {
             if force || chunk.utf8.count > 1_000_000 {
                 try handle.write(contentsOf: Data(chunk.utf8))

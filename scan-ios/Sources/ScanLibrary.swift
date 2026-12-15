@@ -2,7 +2,7 @@ import Foundation
 import SwiftUI
 
 /// One saved scan file (OBJ mesh, USDZ model or PNG floor plan) in the app's Documents folder.
-/// The folder is visible in the Files app ("Auf meinem iPhone" › TangaScan).
+/// The folder is visible in the Files app ("Auf meinem iPhone" › LiDAR Scan).
 struct ScanItem: Identifiable, Hashable {
     let url: URL
     let date: Date

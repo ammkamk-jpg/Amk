@@ -53,7 +53,7 @@ struct HomeView: View {
             }
             .scrollContentBackground(.hidden)
             .background(Theme.bg)
-            .navigationTitle("TangaScan")
+            .navigationTitle("LiDAR Scan")
             .navigationDestination(for: ScanItem.self) { ScanDetailView(item: $0) }
             .refreshable { library.reload() }
             .onAppear { library.reload() }

@@ -13,12 +13,12 @@ targets:
     info:
       path: Info.generated.plist
       properties:
-        CFBundleDisplayName: TangaScan
-        CFBundleName: TangaScan
+        CFBundleDisplayName: LiDAR Scan
+        CFBundleName: LiDARScan
         CFBundleShortVersionString: "1.0"
         CFBundleVersion: "1"
         UILaunchScreen: {}
-        NSCameraUsageDescription: "TangaScan braucht die Kamera, um Räume und Objekte in 3D zu scannen."
+        NSCameraUsageDescription: "LiDAR Scan braucht die Kamera, um Räume und Objekte in 3D zu scannen."
         UIRequiredDeviceCapabilities:
           - arkit
         UIFileSharingEnabled: true
